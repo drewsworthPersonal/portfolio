@@ -129,6 +129,8 @@ export const projects = [
     kicker: "Independent · sample data",
     blurb: "Four small builds anyone can run: an n8n lead qualifier scored by Claude, a freight document chaser that finds missing PODs, a backhaul matcher that checks hours of service, and an MCP server that lets Claude answer order questions and only writes after a confirmed preview.",
     tags: ["n8n", "MCP", "TypeScript", "Claude API"],
+    link: "https://github.com/drewsworthPersonal",
+    linkLabel: "GitHub",
   },
   {
     name: "Data Dump",
