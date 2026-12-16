@@ -71,30 +71,29 @@ def bullets(items):
 
 
 SKILLS = [
-    ("Languages", "TypeScript, JavaScript, Python, SQL (PostgreSQL, BigQuery GoogleSQL), PHP, Java, HTML, CSS"),
-    ("Frameworks", "React, React Native, Node.js, Express, FastAPI, Laravel, Svelte, Vite, Tailwind"),
-    ("Cloud and data", "GCP (Cloud Run, Cloud SQL, BigQuery, Secret Manager), Terraform, Firebase, Docker, PostgreSQL"),
-    ("AI and agents", "Claude API (Haiku, Sonnet, Opus), Claude Code, LLM evals, Gemini, RAG, NL2SQL, "
-                      "llama.cpp, Ollama, OpenClaw, MCP"),
-    ("Tools and practices", "GitHub Actions CI/CD, Jira, Agile/Scrum, EDI X12 (204, 210, 214, 990), Twilio, OpenTelemetry, "
-                            "Vitest"),
+    ("Languages", "Python, TypeScript, JavaScript, SQL (PostgreSQL, BigQuery), PHP, Java, HTML, CSS"),
+    ("AI and agents", "Claude API, Claude Code (plugins, hooks, skills), MCP servers, LLM evals, local LLMs (llama.cpp, "
+                      "Ollama), LoRA fine-tuning, LiteLLM, Langfuse, pgvector, RAG, n8n"),
+    ("Cloud and data", "GCP (Cloud Run, Cloud SQL, BigQuery, Cloud KMS, Secret Manager), Terraform, Firebase, Docker, "
+                       "PostgreSQL row-level security, Workload Identity Federation"),
+    ("Frameworks and tools", "React, Node.js, FastAPI, Next.js, Laravel, Vite, GitHub Actions CI/CD, EDI X12, Twilio, "
+                             "OpenTelemetry, Vitest, pytest"),
 ]
 
 GH_POINTS = [
-    "Built a multi-agent platform on a dual-GPU workstation: local Qwen and Gemma models on llama.cpp do the work and "
-    "Claude reviewers approve each plan; agents opened 43 draft PRs (bug fixes and SOPs), guarded by a GitHub App.",
-    "Designed and shipped Data Dump, an LLM pipeline turning chat and email updates into verified TMS notes (Claude "
-    "Haiku, Sonnet, Batches API); cleared a 24,656-message backlog for under $40, with eval-gated CI and 414 tests.",
-    "Built Bravo Builders, a Claude Code plugin and five-week course that lets operations staff build Bravo Matrix "
-    "changes; its pre-command hook blocks deploys, merges, and pushes to master so every session ends in a draft PR.",
-    "Built and run the QA module for check-call review (29 merged PRs): Dialpad click-to-call, FourKites and Indemni "
-    "pushes, a points-based checklist board, and a staging site; cut each dashboard refresh from about 10 MB to 0.2 MB.",
-    "Shipped a Telegram and email helpdesk agent on a local LLM that files IT tickets into the team tracker, with a "
-    "custom tool plugin, one-time-code sign-in verified against Google Workspace accounts, and a 32-scenario eval suite.",
-    "Single-handedly built and deployed Supplier Bridge, sealed-bid freight procurement live with 6 external companies "
-    "including J.B. Hunt: Firestore security rules (212 tests), Twilio SMS and push alerts, and a bidding stress harness.",
-    "Cut server latency by over 88% by tracing production 504 timeouts to a Vite dev server running in production; "
-    "shipped an optimized static build and moved blocking BigQuery queries off live request paths.",
+    "Built Bravo Accounting, the company's in-house payables and receivables system, live in one day with 1,047 tests; "
+    "it took over carrier pay from an outside service, with sealed bank details, an audit log and three-person release.",
+    "Run Data Dump, an LLM pipeline that reads ops chat, email and documents into verified TMS records (about 89,700 "
+    "documents); moved it to local models with eval-gated LoRA fine-tunes: F1 up from 0.90 to 0.952, model spend to zero.",
+    "Built BRAIN, an hourly unattended Claude routine that merges pull requests across five production apps only when "
+    "every check passes; merged more than 1,600 pull requests since June.",
+    "Top committer on the company TMS (480+ merged PRs): payables QC gate, claims and fees, a role-scoped Claude "
+    "connector for every user, and first-load code cut from 782 KB to 341 KB.",
+    "Built Bastion, an on-site AI stack (model relay, LiteLLM, Langfuse, pgvector, MCP knowledge server), and Watchtower, "
+    "monitoring with SLOs and feature-use tracking for 9 services.",
+    "Co-teach Bravo Builders, a Claude Code plugin and five-week course where operations staff ship changes through "
+    "draft PRs; the first class shipped four tools to production.",
+    "Built Supplier Bridge, sealed-bid freight procurement live with 6 external companies; cut server latency over 88%.",
 ]
 
 
@@ -108,15 +107,14 @@ def story():
                   "&nbsp;&nbsp;drewsworth.dev", centre),
     ]
     s += section("Summary")
-    s.append(Paragraph("Software engineer building production AI systems and cloud-native platforms on Google Cloud for a "
-                       "24/7 freight operation. Strong in LLM pipelines and evals, multi-agent systems, agent "
-                       "guardrails, Claude Code tooling, REST APIs, and EDI X12.", body))
+    s.append(Paragraph("Lead engineer for a 24/7 freight brokerage, building production AI and the apps it runs on: document AI "
+                       "on local models, in-house accounting, MCP servers, and agent workflows with evals and guardrails.", body))
     s += section("Technical skills")
     s += [Paragraph(f"<b>{k}:</b> {v}", body) for k, v in SKILLS]
     s += section("Professional experience")
     s += [row("<b>GH Logistics LLC</b>", "San Antonio, TX"),
-          row("<i>Software Engineer</i>", "Jun 2026 to Present"),
-          Paragraph("Joined a four-person application development and DevOps team for a 24/7 freight brokerage; now its sole engineer", note),
+          row("<i>Logistics Software and AI Engineer</i>", "Jun 2026 to Present"),
+          Paragraph("Own the company's apps end to end; lead two developers and three IT staff; weekly reports to the president", note),
           bullets(GH_POINTS),
           Spacer(1, 4),
           row("<b>Ventura Telephone</b>", "San Antonio, TX"),
@@ -132,6 +130,13 @@ def story():
                  "qwen3:8b (Ollama) fallback, returning SQL, live results, and charts from TigerData PostgreSQL.",
                  "Grounded queries with gemini-embedding-2 retrieval, reaching about 80% accuracy at about 5 seconds "
                  "per answer; set up the Ubuntu server for the self-hosted model."]),
+    ]))
+    s.append(Spacer(1, 3))
+    s.append(KeepTogether([
+        row("<b>Open demos for clients</b>&nbsp;&nbsp;|&nbsp;&nbsp;github.com/drewsworthPersonal", "Dec 2026",
+            right_share=0.12),
+        bullets(["Four runnable builds on sample data, each with tests: an MCP server for order data with confirmed "
+                 "writes and an audit log, an n8n lead qualifier, a freight document chaser, and a backhaul matcher."]),
     ]))
     s += section("Education and certifications")
     s += [row("<b>University of Texas at San Antonio, B.S., Software Engineering</b>", "Expected May 2027"),
