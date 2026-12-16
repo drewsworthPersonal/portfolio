@@ -5,7 +5,7 @@ export const profile = {
   first: "Andrew",
   last: "Velazquez",
   initials: "AV",
-  title: "Software engineer",
+  title: "Software and AI engineer",
   location: "San Antonio, TX",
   email: "velazquezandrew27@gmail.com",
   github: "https://github.com/drewsworthh",
@@ -32,32 +32,32 @@ export const greetings = [
 ];
 
 export const about =
-  "I build production AI and cloud systems for a 24/7 freight brokerage. I designed Data Dump, an LLM pipeline that turns ops chat and email into verified TMS records. I run a multi-agent platform where local models do the work and Claude reviews it, and I built Bravo Builders so operations staff can ship code safely with Claude Code. Along the way I cut server latency by 88%.";
+  "I'm the lead engineer for a 24/7 freight brokerage, where I build the AI and the apps the business runs on. Since June I've shipped an in-house accounting system that took over carrier pay, a document AI pipeline that now runs on our own hardware and beats the cloud model it replaced, and the agent workflows that let a small team merge more than 1,600 pull requests. I also lead the company's developers and IT staff, and I teach people outside engineering to ship code safely with Claude Code.";
 
 export const stats = [
-  { value: "24,656", label: "messages processed by AI" },
-  { value: "43", label: "draft PRs opened by agents" },
-  { value: "414", label: "tests on the AI pipeline" },
-  { value: "88%+", label: "latency cut" },
+  { value: "1,600+", label: "pull requests merged since June" },
+  { value: "89,700", label: "documents read by AI" },
+  { value: "0.952", label: "F1 on our own local models" },
+  { value: "3,500+", label: "tests on the two apps I lead" },
 ];
 
 export const jobs = [
   {
-    role: "Software Engineer",
+    role: "Logistics Software and AI Engineer",
     org: "GH Logistics LLC",
     place: "San Antonio, TX",
     when: "Jun 2026 to present",
-    summary: "Joined a four-person application development and DevOps team for a 24/7 freight brokerage; now its sole engineer, owning every app end to end.",
+    summary: "Lead engineer for a 24/7 freight brokerage. I own the company's apps end to end, lead a tech team of two developers and three IT staff, and send weekly team reports to the president.",
     points: [
-      "Built a multi-agent platform on a dual-GPU workstation: local Qwen and Gemma models on llama.cpp do the work and Claude reviewers approve each plan. Its agents have opened 43 draft PRs (bug fixes and SOPs), guarded by a GitHub App and push blocks.",
-      "Designed and shipped Data Dump, an LLM pipeline that turns chat and email load updates into verified TMS notes and documents, using Claude Haiku for intake, Sonnet for export and document review, and the Batches API for backlog. Cleared a 24,656-message backlog for under $40, with eval-gated CI and 414 tests.",
-      "Built Bravo Builders, a Claude Code plugin and five-week course that lets operations staff build Bravo Matrix changes. Its pre-command hook blocks deploys, merges, force-pushes, and pushes to master, so every session ends in a draft PR.",
-      "Built and run the QA module for check-call review across 29 merged PRs: Dialpad click-to-call, FourKites and Indemni pushes, a points-based checklist board, and a staging site for invited testers. Cut each dashboard refresh from about 10 MB to 0.2 MB by sending recent records first and compressing responses.",
-      "Shipped a helpdesk agent on a local LLM that files IT tickets from Telegram and email, with a custom tool plugin, one-time-code sign-in verified against the company's Google Workspace accounts, and a 32-scenario eval suite.",
-      "Single-handedly built and deployed Supplier Bridge, a sealed-bid freight procurement platform live with 6 external companies including J.B. Hunt, with its Firestore security rules (212 tests), Twilio SMS and push alerts, and a bidding stress harness.",
-      "Cut server latency by over 88% by tracing production 504s to a Vite dev server in production, shipping an optimized static build, and moving blocking BigQuery queries off live request paths.",
+      "Built Bravo Accounting, the company's in-house payables and receivables system, live in one day with 1,047 tests. It took over carrier pay from an outside payment service in December, replacing spreadsheets, with sealed bank details, an append-only audit log, and build, approve and release split between three people.",
+      "Run Data Dump, an LLM pipeline that reads ops chat, email and documents and writes verified records into the TMS: about 89,700 documents read and 37,500 notes written. Moved it from a cloud model to local models on two Mac Studios, raising intake F1 from 0.90 to 0.952 and cutting model spend to zero, and fine-tune LoRA adapters behind a statistical eval gate.",
+      "Built BRAIN, an hourly unattended Claude routine that checks and merges pull requests across five production apps only when every check passes. It helped me merge more than 1,600 pull requests since June, with about 2,450 tests on Data Dump alone.",
+      "Top committer on the company TMS (480+ merged PRs): QC gate before payables, claims and fees, a Claude connector for every user at their role level, and first-load code cut from 782 KB to 341 KB.",
+      "Built Bastion, our on-site AI stack (local model relay, LiteLLM gateway, Langfuse tracing, pgvector search and an MCP knowledge server), and Watchtower, monitoring with SLOs and feature-use tracking for 9 services.",
+      "Co-teach Bravo Builders, a Claude Code plugin and five-week course where operations staff ship changes through draft PRs; the first class has shipped four tools to production.",
+      "Built and deployed Supplier Bridge, sealed-bid freight procurement live with 6 external companies, and cut server latency by over 88% by removing a dev server from production and moving blocking queries off request paths.",
     ],
-    tags: ["Claude API", "Claude Code", "LLM evals", "Python", "TypeScript", "Cloud Run", "Terraform", "Firebase"],
+    tags: ["Claude API", "Claude Code", "Local LLMs", "LLM evals", "Python", "TypeScript", "PostgreSQL", "Cloud Run", "Terraform"],
   },
   {
     role: "Software Developer I",
@@ -75,33 +75,45 @@ export const jobs = [
 
 export const projects = [
   {
-    name: "Multi-agent platform",
-    kicker: "GH Logistics · internal",
-    blurb: "Local Qwen and Gemma models on llama.cpp do the work, and Claude reviewers approve every plan before anything runs. Agents can only open draft PRs; 43 so far, for bug fixes and SOPs.",
-    tags: ["llama.cpp", "Claude", "OpenClaw", "GitHub App"],
+    name: "Bravo Accounting",
+    kicker: "GH Logistics · production finance",
+    blurb: "In-house payables and receivables that took over carrier pay from an outside service. Its own locked database, allowlist sign-in, sealed bank details and an append-only audit log, with build, approve and release split between three people. 1,047 tests in CI.",
+    tags: ["Python", "PostgreSQL", "Cloud Run", "Cloud KMS", "React"],
+  },
+  {
+    name: "BRAIN",
+    kicker: "GH Logistics · agent operations",
+    blurb: "An hourly Claude routine that reviews and merges pull requests across five production apps, only when every check passes and only the exact commit that was checked. It keeps a small team shipping dozens of tested changes a day.",
+    tags: ["Claude Code", "GitHub Actions", "CI/CD"],
+  },
+  {
+    name: "Bastion",
+    kicker: "GH Logistics · on-site AI",
+    blurb: "Our own AI stack on two Mac Studios: a local model relay, a LiteLLM gateway, Langfuse tracing, pgvector knowledge search and an MCP server, each change gated by evals. It replaced paid model calls for document intake.",
+    tags: ["Local LLMs", "LiteLLM", "pgvector", "MCP", "Docker"],
   },
   {
     name: "Bravo Builders",
     kicker: "GH Logistics · AI enablement",
-    blurb: "A Claude Code plugin and five-week course that lets operations staff build Bravo Matrix changes themselves. A hook checks every command, blocking deploys, merges, and pushes to master, so each session ends in a draft PR.",
+    blurb: "A Claude Code plugin and five-week course that lets operations staff build changes themselves. Hooks block deploys, merges and pushes to the main branch, so every session ends in a draft PR. The first class shipped four tools to production.",
     tags: ["Claude Code", "Plugins", "Hooks", "Teaching"],
   },
   {
     name: "QA module",
     kicker: "GH Logistics · production",
-    blurb: "Check-call review for the carrier team: Dialpad click-to-call, FourKites and Indemni pushes, and a points-based checklist board. Cut each dashboard refresh from about 10 MB to 0.2 MB.",
-    tags: ["Firebase", "Cloud Functions", "Dialpad", "REST APIs"],
+    blurb: "Check-call review for the carrier team: 15,000+ calls logged by 21 users, click-to-call and tracking pushes. Cut the worst dashboard freeze from 61 seconds to 0.23 and p95 load from 2.7 to 1.6 seconds.",
+    tags: ["React", "Firebase", "Cloud Functions", "REST APIs"],
   },
   {
-    name: "Helpdesk agent",
-    kicker: "GH Logistics · company-wide",
-    blurb: "Staff message it on Telegram or email to file IT tickets. They sign in with a one-time code checked against their Google Workspace account, and a preview-then-confirm step keeps it from inventing ticket numbers.",
-    tags: ["Local LLM", "TypeScript", "Apps Script", "Evals"],
+    name: "Watchtower",
+    kicker: "GH Logistics · monitoring",
+    blurb: "Monitoring for the team's 9 services: latency, errors, traces, SLOs and which features people actually use, with an MCP endpoint so Claude can check production before a fix.",
+    tags: ["React", "TypeScript", "Google Cloud", "MCP"],
   },
   {
     name: "Supplier Bridge",
     kicker: "GH Logistics · production",
-    blurb: "Sealed-bid freight procurement I built and deployed on my own, live with 6 external companies including J.B. Hunt. Firestore rules backed by 212 tests, Twilio alerts, and a stress harness for concurrent bidding.",
+    blurb: "Sealed-bid freight procurement I built and deployed on my own, live with 6 external companies. Database rules backed by 200+ tests, SMS and push alerts, and a stress harness for concurrent bidding.",
     tags: ["Firebase", "Twilio", "Vitest"],
   },
   {
@@ -113,11 +125,17 @@ export const projects = [
     linkLabel: "aqua-ai.us",
   },
   {
+    name: "Open demos",
+    kicker: "Independent · sample data",
+    blurb: "Four small builds anyone can run: an n8n lead qualifier scored by Claude, a freight document chaser that finds missing PODs, a backhaul matcher that checks hours of service, and an MCP server that lets Claude answer order questions and only writes after a confirmed preview.",
+    tags: ["n8n", "MCP", "TypeScript", "Claude API"],
+  },
+  {
     name: "Data Dump",
     feature: true, // full-width card
     kicker: "GH Logistics · production AI",
-    blurb: "LLM pipeline that reads ops chat and email, matches each update to a load, and writes verified TMS notes and documents. Claude Haiku for intake, Sonnet for export and review, evals in CI, and personal data masked before any model call.",
-    tags: ["Claude API", "Python", "FastAPI", "Cloud Run", "Terraform"],
+    blurb: "LLM pipeline that reads ops chat, email and documents, matches each update to a load, and writes verified TMS records: about 89,700 documents read so far. It now runs on our own local models, which beat the cloud model it replaced (F1 0.952 against 0.90) at zero model spend, with LoRA fine-tunes that ship only when a statistical eval says they're better.",
+    tags: ["Python", "Local LLMs", "LoRA", "PostgreSQL", "Cloud Run", "Terraform"],
   },
 ];
 
